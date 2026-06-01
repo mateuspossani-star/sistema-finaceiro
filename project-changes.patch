@@ -1,0 +1,577 @@
+diff --git a/package.json b/package.json
+new file mode 100644
+index 0000000..d8cb3f5
+--- /dev/null
++++ b/package.json
+@@
+{
+  "name": "controle-financeiro",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.16.0"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}
+
+diff --git a/README.md b/README.md
+new file mode 100644
+index 0000000..6d37b8f
+--- /dev/null
++++ b/README.md
+@@
+ # Controle Financeiro
+ 
+ Minimal React project scaffolding. To get started:
+ 
+ ```bash
+ npm install
+ npm run dev
+ ```
+ 
+ This repository already contains an `index.js` React entrypoint. Install dependencies to run a local dev server with Vite.
+ 
+ diff --git a/.gitignore b/.gitignore
+new file mode 100644
+index 0000000..d4c3f4e
+--- /dev/null
++++ b/.gitignore
+@@
+ node_modules/
+ .env
+ dist/
+ build/
+ .vscode/
+ .DS_Store
+ *.log
+ 
+ diff --git a/index.html b/index.html
+new file mode 100644
+index 0000000..f1f09a3
+--- /dev/null
++++ b/index.html
+@@
+ <!doctype html>
+ <html>
+   <head>
+     <meta charset="utf-8" />
+     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+     <title>Controle Financeiro</title>
+   </head>
+   <body>
+     <div id="root"></div>
+     <script type="module" src="/index.js/index.jsx"></script>
+   </body>
+ </html>
+ 
+ diff --git a/vite.config.js b/vite.config.js
+new file mode 100644
+index 0000000..bc6a1ae
+--- /dev/null
++++ b/vite.config.js
+@@
+ import { defineConfig } from 'vite'
+ 
+ export default defineConfig({
+   optimizeDeps: {
+     esbuildOptions: {
+       loader: {
+         '.js': 'jsx'
+       }
+     }
+   }
+ })
+ 
+ diff --git a/index.js/index.jsx b/index.js/index.jsx
+new file mode 100644
+index 0000000..814159d
+--- /dev/null
++++ b/index.js/index.jsx
+@@
+ import React from 'react';
+ import ReactDOM from 'react-dom/client';
+ import App from './App';
+ import './App.css';
+ 
+ const root = ReactDOM.createRoot(document.getElementById('root'));
+ 
+ root.render(
+   <React.StrictMode>
+     <App />
+   </React.StrictMode>
+ );
+ 
+ diff --git a/index.js/App.jsx b/index.js/App.jsx
+new file mode 100644
+index 0000000..23d8db6
+--- /dev/null
++++ b/index.js/App.jsx
+@@
+ export { default } from "../app.js/app.jsx";
+ 
+ diff --git a/index.js/App.css b/index.js/App.css
+new file mode 100644
+index 0000000..a40c9ef
+--- /dev/null
++++ b/index.js/App.css
+@@
+ @import "../app.css/app.css";
+ 
+ diff --git a/app.js/app.jsx b/app.js/app.jsx
+new file mode 100644
+index 0000000..8c0d9fd
+--- /dev/null
++++ b/app.js/app.jsx
+@@
+ import React from 'react';
+ import { BrowserRouter, Routes, Route } from "react-router-dom";
+ 
+ import Header from "../components/Header";
+ import Footer from "../components/Footer";
+ 
+ import Home from "../pages/Home";
+ import ControleFinanceiro from "../pages/ControleFinanceiro";
+ import Sobre from "../pages/Sobre";
+ 
+ function App() {
+   return (
+     <BrowserRouter>
+       <Header />
+ 
+       <Routes>
+         <Route path="/" element={<Home />} />
+         <Route path="/controle" element={<ControleFinanceiro />} />
+         <Route path="/sobre" element={<Sobre />} />
+       </Routes>
+ 
+       <Footer />
+     </BrowserRouter>
+   );
+ }
+ 
+ export default App;
+ 
+ diff --git a/componentes/header.jsx b/componentes/header.jsx
+new file mode 100644
+index 0000000..c06c894
+--- /dev/null
++++ b/componentes/header.jsx
+@@
+ import React from 'react';
+ import { Link } from "react-router-dom";
+ 
+ function Header() {
+   return (
+     <header className="header">
+       <h1>Controle Financeiro</h1>
+ 
+       <nav>
+         <Link to="/">Home</Link>
+         <Link to="/controle">Controle</Link>
+         <Link to="/sobre">Sobre</Link>
+       </nav>
+     </header>
+   );
+ }
+ 
+ export default Header;
+ 
+ diff --git a/componentes/footer.jsx b/componentes/footer.jsx
+new file mode 100644
+index 0000000..756dee7
+--- /dev/null
++++ b/componentes/footer.jsx
+@@
+ import React from 'react';
+ 
+ function Footer() {
+   return (
+     <footer className="footer">
+       <p>
+         Sistema Web de Educação e Controle Financeiro © 2026
+       </p>
+     </footer>
+   );
+ }
+ 
+ export default Footer;
+ 
+ diff --git a/componentes/Dashboard.jsx b/componentes/Dashboard.jsx
+new file mode 100644
+index 0000000..39d55c1
+--- /dev/null
++++ b/componentes/Dashboard.jsx
+@@
+ import React from 'react';
+ 
+ function Dashboard({ receitas, despesas }) {
+ 
+   const totalReceitas = receitas.reduce(
+     (acc, item) => acc + Number(item.valor),
+     0
+   );
+ 
+   const totalDespesas = despesas.reduce(
+     (acc, item) => acc + Number(item.valor),
+     0
+   );
+ 
+   const saldo = totalReceitas - totalDespesas;
+ 
+   return (
+     <div className="dashboard">
+ 
+       <div className="card">
+         <h3>Receitas</h3>
+         <p>R$ {totalReceitas.toFixed(2)}</p>
+       </div>
+ 
+       <div className="card">
+         <h3>Despesas</h3>
+         <p>R$ {totalDespesas.toFixed(2)}</p>
+       </div>
+ 
+       <div className="card">
+         <h3>Saldo</h3>
+         <p>R$ {saldo.toFixed(2)}</p>
+       </div>
+ 
+     </div>
+   );
+ }
+ 
+ export default Dashboard;
+ 
+ diff --git a/componentes/educaçaofinanciera.jsx b/componentes/educaçaofinanciera.jsx
+new file mode 100644
+index 0000000..28718f3
+--- /dev/null
++++ b/componentes/educaçaofinanciera.jsx
+@@
+ import React from 'react';
+ 
+ function EducacaoFinanceira() {
+   return (
+     <div className="educacao">
+ 
+       <h2>Dicas Financeiras</h2>
+ 
+       <ul>
+         <li>Registre todas as entradas e saídas.</li>
+         <li>Separe finanças pessoais das empresariais.</li>
+         <li>Crie uma reserva de emergência.</li>
+         <li>Analise seus gastos mensalmente.</li>
+         <li>Planeje investimentos futuros.</li>
+       </ul>
+ 
+     </div>
+   );
+ }
+ 
+ export default EducacaoFinanceira;
+ 
+ diff --git a/paginas/home.jsx b/paginas/home.jsx
+new file mode 100644
+index 0000000..208d24c
+--- /dev/null
++++ b/paginas/home.jsx
+@@
+ import React from 'react';
+ 
+ function Home() {
+   return (
+     <div className="container">
+ 
+       <h2>Bem-vindo</h2>
+ 
+       <p>
+         Este sistema auxilia pequenos empreendedores
+         a controlar receitas, despesas e acompanhar
+         o desempenho financeiro do negócio.
+       </p>
+ 
+     </div>
+   );
+ }
+ 
+ export default Home;
+ 
+ diff --git a/paginas/controlefinanceiro.jsx b/paginas/controlefinanceiro.jsx
+new file mode 100644
+index 0000000..af0f56a
+--- /dev/null
++++ b/paginas/controlefinanceiro.jsx
+@@
+ import React from 'react';
+ import { useState } from "react";
+ 
+ import Dashboard from "../components/Dashboard";
+ import EducacaoFinanceira from "../components/EducacaoFinanceira";
+ 
+ function ControleFinanceiro() {
+ 
+   const [receitas, setReceitas] = useState([]);
+   const [despesas, setDespesas] = useState([]);
+ 
+   const [descricao, setDescricao] = useState("");
+   const [valor, setValor] = useState("");
+ 
+   function adicionarReceita() {
+ 
+     if (!descricao || !valor) return;
+ 
+     setReceitas([
+       ...receitas,
+       { descricao, valor }
+     ]);
+ 
+     setDescricao("");
+     setValor("");
+   }
+ 
+   function adicionarDespesa() {
+ 
+     if (!descricao || !valor) return;
+ 
+     setDespesas([
+       ...despesas,
+       { descricao, valor }
+     ]);
+ 
+     setDescricao("");
+     setValor("");
+   }
+ 
+   return (
+     <div className="container">
+ 
+       <h2>Controle Financeiro</h2>
+ 
+       <Dashboard
+         receitas={receitas}
+         despesas={despesas}
+       />
+ 
+       <div className="formulario">
+ 
+         <input
+           type="text"
+           placeholder="Descrição"
+           value={descricao}
+           onChange={(e) =>
+             setDescricao(e.target.value)
+           }
+         />
+ 
+         <input
+           type="number"
+           placeholder="Valor"
+           value={valor}
+           onChange={(e) =>
+             setValor(e.target.value)
+           }
+         />
+ 
+         <button onClick={adicionarReceita}>
+           Adicionar Receita
+         </button>
+ 
+         <button onClick={adicionarDespesa}>
+           Adicionar Despesa
+         </button>
+ 
+       </div>
+ 
+       <h3>Receitas</h3>
+ 
+       <ul>
+         {receitas.map((item, index) => (
+           <li key={index}>
+             {item.descricao} - R$ {item.valor}
+           </li>
+         ))}
+       </ul>
+ 
+       <h3>Despesas</h3>
+ 
+       <ul>
+         {despesas.map((item, index) => (
+           <li key={index}>
+             {item.descricao} - R$ {item.valor}
+           </li>
+         ))}
+       </ul>
+ 
+       <EducacaoFinanceira />
+ 
+     </div>
+   );
+ }
+ 
+ export default ControleFinanceiro;
+ 
+ diff --git a/paginas/pagessobre.jsx b/paginas/pagessobre.jsx
+new file mode 100644
+index 0000000..c4e9151
+--- /dev/null
++++ b/paginas/pagessobre.jsx
+@@
+ import React from 'react';
+ 
+ function Sobre() {
+   return (
+     <div className="container">
+ 
+       <h2>Sobre o Projeto</h2>
+ 
+       <p>
+         Sistema desenvolvido para auxiliar
+         pequenos empreendedores da comunidade
+         local no controle financeiro e na
+         educação financeira.
+       </p>
+ 
+       <p>
+         Tecnologias utilizadas:
+       </p>
+ 
+       <ul>
+         <li>React</li>
+         <li>JavaScript</li>
+         <li>HTML5</li>
+         <li>CSS3</li>
+       </ul>
+ 
+     </div>
+   );
+ }
+ 
+ export default Sobre;
+ 
+ diff --git a/components/Header.js b/components/Header.js
+index c8bf7b4..a1ea7c0 100644
+--- a/components/Header.js
++++ b/components/Header.js
+@@
+-export { default } from "../componentes/header.js";
++export { default } from "../componentes/header.jsx";
+ 
+ diff --git a/components/Footer.js b/components/Footer.js
+index fa6ad91..b1e4d6e 100644
+--- a/components/Footer.js
++++ b/components/Footer.js
+@@
+-export { default } from "../componentes/footer.js";
++export { default } from "../componentes/footer.jsx";
+ 
+ diff --git a/components/Dashboard.js b/components/Dashboard.js
+index 7c2d5d3..70146a3 100644
+--- a/components/Dashboard.js
++++ b/components/Dashboard.js
+@@
+-export { default } from "../componentes/Dashboard.js";
++export { default } from "../componentes/Dashboard.jsx";
+ 
+ diff --git a/components/EducacaoFinanceira.js b/components/EducacaoFinanceira.js
+index 2e68dc4..5c3f8ea 100644
+--- a/components/EducacaoFinanceira.js
++++ b/components/EducacaoFinanceira.js
+@@
+-export { default } from "../componentes/educaçaofinanciera.js";
++export { default } from "../componentes/educaçaofinanciera.jsx";
+ 
+ diff --git a/pages/Home.js b/pages/Home.js
+index 34d5f7b..5012a81 100644
+--- a/pages/Home.js
++++ b/pages/Home.js
+@@
+-export { default } from "../paginas/home.js";
++export { default } from "../paginas/home.jsx";
+ 
+ diff --git a/pages/ControleFinanceiro.js b/pages/ControleFinanceiro.js
+index 3d5afac..4aadc99 100644
+--- a/pages/ControleFinanceiro.js
++++ b/pages/ControleFinanceiro.js
+@@
+-export { default } from "../paginas/controlefinanceiro.js";
++export { default } from "../paginas/controlefinanceiro.jsx";
+ 
+ diff --git a/pages/Sobre.js b/pages/Sobre.js
+index 5b6dd2f..8d4ad57 100644
+--- a/pages/Sobre.js
++++ b/pages/Sobre.js
+@@
+-export { default } from "../paginas/pagessobre.js";
++export { default } from "../paginas/pagessobre.jsx";
+ 
+ diff --git a/index.js/App.js b/index.js/App.js
+index 9f8a3b2..ef1c472 100644
+--- a/index.js/App.js
++++ b/index.js/App.js
+@@
+-export { default } from "../app.js/app.js";
++export { default } from "../app.js/app.jsx";
+ 
+ diff --git a/app.js/app.js b/app.js/app.js
+deleted file mode 100644
+index e69de29..0000000
+--- a/app.js/app.js
++++ /dev/null
+@@
+-import React from 'react';
+-import { BrowserRouter, Routes, Route } from "react-router-dom";
+-
+-import Header from "./components/Header";
+-import Footer from "./components/Footer";
+-
+-import Home from "./pages/Home";
+-import ControleFinanceiro from "./pages/ControleFinanceiro";
+-import Sobre from "./pages/Sobre";
+-
+-function App() {
+-  return (
+-    <BrowserRouter>
+-      <Header />
+-
+-      <Routes>
+-        <Route path="/" element={<Home />} />
+-        <Route path="/controle" element={<ControleFinanceiro />} />
+-        <Route path="/sobre" element={<Sobre />} />
+-      </Routes>
+-
+-      <Footer />
+-    </BrowserRouter>
+-  );
+-}
+-
+-export default App;
+ 
+ diff --git a/index.js/index.js b/index.js/index.js
+deleted file mode 100644
+index e69de29..0000000
+--- a/index.js/index.js
++++ /dev/null
+@@
+-import React from 'react';
+-import ReactDOM from 'react-dom/client';
+-import App from './App';
+-import './App.css';
+-
+-const root = ReactDOM.createRoot(document.getElementById('root'));
+-
+-root.render(
+-  <React.StrictMode>
+-    <App />
+-  </React.StrictMode>
+-);
+*** End Patch
